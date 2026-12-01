@@ -3,12 +3,53 @@ $pageTitle = "Home - TerraceCraft";
 include 'header.php';
 ?>
 
-<!-- HERO SECTION -->
-<section class="hero">
-    <div class="hero-content">
-        <h2>Turning Terraces into Masterpieces</h2>
-        <p>We connect you with the best builders to create stunning terrace gardens, rooftop restaurants, and beautiful outdoor spaces.</p>
-        <a href="contact.php" class="btn">Get Free Consultation</a>
+<!-- SLIDER BANNER -->
+<section class="slider">
+    <div class="slider-container">
+        <div class="slide active">
+            <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1600" alt="Terrace Garden">
+            <div class="slide-content">
+                <h2>Transform Your Terrace into a Green Paradise</h2>
+                <p>Beautiful terrace gardens that bring nature to your rooftop</p>
+                <a href="services.php" class="btn">Explore Services</a>
+            </div>
+        </div>
+        <div class="slide">
+            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1600" alt="Rooftop Restaurant">
+            <div class="slide-content">
+                <h2>Premium Rooftop Restaurant Setups</h2>
+                <p>Complete restaurant solutions for your terrace business</p>
+                <a href="services.php" class="btn">View Details</a>
+            </div>
+        </div>
+        <div class="slide">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600" alt="Terrace Decoration">
+            <div class="slide-content">
+                <h2>Stunning Terrace Decoration</h2>
+                <p>Custom decoration for events, homes, and commercial spaces</p>
+                <a href="services.php" class="btn">Get Started</a>
+            </div>
+        </div>
+        <div class="slide">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600" alt="Complete Setup">
+            <div class="slide-content">
+                <h2>Complete Terrace Makeover</h2>
+                <p>End-to-end solutions from design to execution</p>
+                <a href="contact.php" class="btn">Contact Us</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Arrows -->
+    <button class="slider-arrow prev" onclick="changeSlide(-1)">❮</button>
+    <button class="slider-arrow next" onclick="changeSlide(1)">❯</button>
+
+    <!-- Dots Indicator -->
+    <div class="slider-dots">
+        <span class="dot active" onclick="currentSlide(1)"></span>
+        <span class="dot" onclick="currentSlide(2)"></span>
+        <span class="dot" onclick="currentSlide(3)"></span>
+        <span class="dot" onclick="currentSlide(4)"></span>
     </div>
 </section>
 
@@ -76,5 +117,78 @@ include 'header.php';
         <a href="contact.php" class="btn">Contact Us Now</a>
     </div>
 </section>
+
+<!-- SLIDER JAVASCRIPT -->
+<script>
+    let slideIndex = 1;
+    let slideTimer;
+
+    // Initialize slider
+    showSlides(slideIndex);
+    startAutoSlide();
+
+    // Next/previous controls
+    function changeSlide(n) {
+        showSlides(slideIndex += n);
+        resetAutoSlide();
+    }
+
+    // Thumbnail image controls
+    function currentSlide(n) {
+        showSlides(slideIndex = n);
+        resetAutoSlide();
+    }
+
+    // Main slider function
+    function showSlides(n) {
+        let i;
+        let slides = document.getElementsByClassName("slide");
+        let dots = document.getElementsByClassName("dot");
+
+        if (n > slides.length) {
+            slideIndex = 1
+        }
+        if (n < 1) {
+            slideIndex = slides.length
+        }
+
+        // Hide all slides
+        for (i = 0; i < slides.length; i++) {
+            slides[i].classList.remove("active");
+        }
+
+        // Remove active class from all dots
+        for (i = 0; i < dots.length; i++) {
+            dots[i].classList.remove("active");
+        }
+
+        // Show current slide and activate current dot
+        slides[slideIndex - 1].classList.add("active");
+        dots[slideIndex - 1].classList.add("active");
+    }
+
+    // Auto-slide functionality
+    function startAutoSlide() {
+        slideTimer = setInterval(function() {
+            changeSlide(1);
+        }, 5000); // Change slide every 5 seconds
+    }
+
+    // Reset auto-slide timer
+    function resetAutoSlide() {
+        clearInterval(slideTimer);
+        startAutoSlide();
+    }
+
+    // Pause auto-slide on hover
+    document.querySelector('.slider').addEventListener('mouseenter', function() {
+        clearInterval(slideTimer);
+    });
+
+    // Resume auto-slide on mouse leave
+    document.querySelector('.slider').addEventListener('mouseleave', function() {
+        startAutoSlide();
+    });
+</script>
 
 <?php include 'footer.php'; ?>
